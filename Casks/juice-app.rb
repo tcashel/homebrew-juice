@@ -4,7 +4,7 @@
 # Canonical Homebrew cask template for Juice (ADR 0015).
 #
 # This file is the source of truth. On each tagged release, CI renders it
-# (substituting 2.14.2 and e15c9d93a4113653d74d17fb30b359ab3e6709d060504998e274aa481cbe45da from the built, notarized artifact)
+# (substituting 2.15.0 and 4b1805de9d93a5c9d5a262d1e56e1759c482e4a0fb7385c577ca5a440233ddaf from the built, notarized artifact)
 # and commits the result to the PUBLIC tap repo `tcashel/homebrew-juice` as
 # `Casks/juice-app.rb`. The binary itself is hosted on that public repo's
 # GitHub Releases, so anonymous users can `brew install --cask juice-app` even
@@ -16,11 +16,11 @@
 #
 # Local render + validate:
 #   V=1.0.0 S=$(shasum -a 256 dist/Juice.zip | awk '{print $1}')
-#   sed "s|2.14.2|$V|g; s|e15c9d93a4113653d74d17fb30b359ab3e6709d060504998e274aa481cbe45da|$S|g" packaging/homebrew/juice.rb > /tmp/juice-app.rb
+#   sed "s|2.15.0|$V|g; s|4b1805de9d93a5c9d5a262d1e56e1759c482e4a0fb7385c577ca5a440233ddaf|$S|g" packaging/homebrew/juice.rb > /tmp/juice-app.rb
 #   brew style /tmp/juice-app.rb && brew audit --cask /tmp/juice-app.rb
 cask "juice-app" do
-  version "2.14.2"
-  sha256 "e15c9d93a4113653d74d17fb30b359ab3e6709d060504998e274aa481cbe45da"
+  version "2.15.0"
+  sha256 "4b1805de9d93a5c9d5a262d1e56e1759c482e4a0fb7385c577ca5a440233ddaf"
 
   url "https://github.com/tcashel/homebrew-juice/releases/download/v#{version}/Juice.zip"
   name "Juice"
